@@ -6,7 +6,7 @@
 -->
 <html>
 	<head>
-		<title>Papers - Leonid Sajkov</title>
+		<title>Трудови - Леонид Сајков</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="../../assets/css/main.css" />
@@ -39,8 +39,8 @@
 					<div class="dropdown">
 						<button class="dropbtn icon solid fa-globe" style="box-shadow: none; background-color: rgba(52, 52, 52, 0);"></button>
 						<div class="dropdown-content">
-							<a href="../en/papers.html" style="color:black">English</a>
-							<a href="../mk/science_mk.html" style="color:black">Македонски</a>
+							<a href="../en/papers_en.html" style="color:black">English</a>
+							<a href="../mk/papers_mk.html" style="color:black">Македонски</a>
 						</div>
 					</div>
 				</nav>
@@ -63,9 +63,9 @@
 
 				</div>
 
-			<!-- Copyright -->
+			<!-- Copyright -->	
 			<div id="copyright">
-				<ul><li>&copy; Leonid Sajkov 2025</li><li>Background image: Trifid and Lagoon nebulae; credit: NSF–DOE Vera C. Rubin Observatory </li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
+				<ul><li>Позадина: Маглините Триделна и Лагуна; заслуга: NSF–DOE Vera C. Rubin Observatory </li><li>Дизајн: <a href="https://html5up.net">HTML5 UP</a></li></ul>
 			</div>
 
 			</div>
@@ -100,7 +100,7 @@
 						if (authors.length > MAX_AUTHORS) {
 							var mine = authors.findIndex(function (a) { return /^sajkov/i.test(a); });
 							list += '; et al.';
-							if (mine >= MAX_AUTHORS) list += ' (incl. <strong>' + esc(authors[mine]) + '</strong>)';
+							if (mine >= MAX_AUTHORS) list += ' (вкл. <strong>' + esc(authors[mine]) + '</strong>)';
 						}
 						return list;
 					}
@@ -108,7 +108,7 @@
 					function render(p) {
 						var url = 'https://scixplorer.org/abs/' + encodeURIComponent(p.bibcode) + '/abstract';
 						var meta = [p.pub, p.volume, p.page, p.year].filter(Boolean).map(esc).join(', ');
-						if (p.citations) meta += ' &middot; ' + p.citations + (p.citations === 1 ? ' citation' : ' citations');
+						if (p.citations) meta += ' &middot; ' + p.citations + (p.citations === 1 ? ' цитат' : ' цитати');
 						if (p.doi) meta += ' &middot; <a href="https://doi.org/' + esc(p.doi) + '">DOI</a>';
 						return '<li>' +
 							'<a class="paper-title" href="' + url + '">' + esc(p.title) + '</a>' +
@@ -121,7 +121,7 @@
 						var el = document.getElementById(id);
 						el.innerHTML = papers.length
 							? papers.map(render).join('')
-							: '<p>No publications listed yet.</p>';
+							: '<p>Сè уште нема наведени трудови.</p>';
 					}
 
 					var papers = window.PAPERS || [];
