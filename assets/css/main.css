@@ -3405,7 +3405,7 @@ input, select, textarea {
 		#intro h1 {
 			font-size: 6rem;
 			/* font-style: italic; */
-			font-weight: 900;
+			/* font-weight: 900; */
 			letter-spacing: -0.1 em;
 			line-height: 1;
 		}

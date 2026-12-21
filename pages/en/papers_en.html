@@ -1,0 +1,135 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Publications - Leonid Sajkov</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="../../assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
+		<style>
+			ol.papers { padding-left: 1.5em; }
+			ol.papers li { margin-bottom: 1.5em; }
+			ol.papers .paper-title { font-weight: bold; }
+			ol.papers .paper-authors,
+			ol.papers .paper-meta { display: block; font-size: 0.9em; }
+			ol.papers .paper-meta { opacity: 0.75; }
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Nav -->
+				<nav id="nav">
+					<ul class="links">
+						<li><a href="../../index.html#nav">About me</a></li>
+						<!-- <li><a href="science_en.html#nav">Science</a></li> -->
+						<li class="active"><a href="papers_en.html#nav">Publications</a></li>
+						<li><a href="outreach_en.html#nav">Outreach</a></li>
+						<li><a href="personal_en.html#nav">Personal projects</a></li>
+						<li><a href="../../resume/resume_dec2026.pdf" target="_blank" rel="noopener">Resume</a></li>
+						<li><a href="contact_en.html#nav">Contact</a></li>
+					</ul>
+					<div class="dropdown">
+						<button class="dropbtn icon solid fa-globe" style="box-shadow: none; background-color: rgba(52, 52, 52, 0);"></button>
+						<div class="dropdown-content">
+							<a href="../en/papers_en.html" style="color:black">English</a>
+							<a href="../mk/papers_mk.html" style="color:black">Македонски</a>
+						</div>
+					</div>
+				</nav>
+
+				<!-- Main -->
+				<div id="main">
+
+					<section>
+						
+						<p>This list is automatically generated from
+							<a href="https://scixplorer.org/search?d=astrophysics&amp;fq=%7B%21type%3Daqp+v%3D%24fq_author%7D&amp;fq_author=(author_facet_hier%3A%220%5C%2FSajkov%2C+L%22)+AND+(author_facet_hier%3A%220%5C%2FSajkov%2C+L%22)&amp;p=1&amp;q=author%3A%22sajkov%2C+l%22&amp;sort=score+desc&amp;sort=date+desc">SciX</a>.
+						</p>
+						
+						<h2>First-author publications</h2>
+						<ol class="papers" id="first-author"></ol>
+						
+						<h2>Contributing-author publications</h2>
+						<ol class="papers" id="contributing-author"></ol>
+						
+					</section>
+
+				</div>
+
+			<!-- Copyright -->
+			<div id="copyright">
+				<ul><li>Background image: Trifid and Lagoon nebulae; credit: NSF–DOE Vera C. Rubin Observatory </li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
+			</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="../../assets/js/jquery.min.js"></script>
+			<script src="../../assets/js/jquery.scrollex.min.js"></script>
+			<script src="../../assets/js/jquery.scrolly.min.js"></script>
+			<script src="../../assets/js/browser.min.js"></script>
+			<script src="../../assets/js/breakpoints.min.js"></script>
+			<script src="../../assets/js/util.js"></script>
+			<script src="../../assets/js/main.js"></script>
+
+			<!-- Publication list: data refreshed from SciX by scripts/update_papers.py -->
+			<script src="../../assets/js/papers-data.js"></script>
+			<script>
+				(function () {
+					var MAX_AUTHORS = 6;
+
+					function esc(s) {
+						return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+							return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+						});
+					}
+
+					function authorList(authors) {
+						var shown = authors.slice(0, MAX_AUTHORS).map(function (a) {
+							var e = esc(a);
+							return /^sajkov/i.test(a) ? '<strong>' + e + '</strong>' : e;
+						});
+						var list = shown.join('; ');
+						if (authors.length > MAX_AUTHORS) {
+							var mine = authors.findIndex(function (a) { return /^sajkov/i.test(a); });
+							list += '; et al.';
+							if (mine >= MAX_AUTHORS) list += ' (incl. <strong>' + esc(authors[mine]) + '</strong>)';
+						}
+						return list;
+					}
+
+					function render(p) {
+						var url = 'https://scixplorer.org/abs/' + encodeURIComponent(p.bibcode) + '/abstract';
+						var meta = [p.pub, p.volume, p.page, p.year].filter(Boolean).map(esc).join(', ');
+						if (p.citations) meta += ' &middot; ' + p.citations + (p.citations === 1 ? ' citation' : ' citations');
+						if (p.doi) meta += ' &middot; <a href="https://doi.org/' + esc(p.doi) + '">DOI</a>';
+						return '<li>' +
+							'<a class="paper-title" href="' + url + '">' + esc(p.title) + '</a>' +
+							'<span class="paper-authors">' + authorList(p.authors || []) + '</span>' +
+							'<span class="paper-meta">' + meta + '</span>' +
+							'</li>';
+					}
+
+					function fill(id, papers) {
+						var el = document.getElementById(id);
+						el.innerHTML = papers.length
+							? papers.map(render).join('')
+							: '<p>No publications listed yet.</p>';
+					}
+
+					var papers = window.PAPERS || [];
+					fill('first-author', papers.filter(function (p) { return p.first_author; }));
+					fill('contributing-author', papers.filter(function (p) { return !p.first_author; }));
+				})();
+			</script>
+
+	</body>
+</html>
