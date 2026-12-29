@@ -51,7 +51,7 @@
 					<section>
 						
 						<p>Овој список е автоматски составен од
-							<a href="https://scixplorer.org/search?d=astrophysics&amp;fq=%7B%21type%3Daqp+v%3D%24fq_author%7D&amp;fq_author=(author_facet_hier%3A%220%5C%2FSajkov%2C+L%22)+AND+(author_facet_hier%3A%220%5C%2FSajkov%2C+L%22)&amp;p=1&amp;q=author%3A%22sajkov%2C+l%22&amp;sort=score+desc&amp;sort=date+desc">SciX</a>.
+							<a target="_blank" rel="noopener" href="https://scixplorer.org/search?d=astrophysics&amp;fq=%7B%21type%3Daqp+v%3D%24fq_author%7D&amp;fq_author=(author_facet_hier%3A%220%5C%2FSajkov%2C+L%22)+AND+(author_facet_hier%3A%220%5C%2FSajkov%2C+L%22)&amp;p=1&amp;q=author%3A%22sajkov%2C+l%22&amp;sort=score+desc&amp;sort=date+desc">SciX</a>.
 						</p>
 						
 						<h2>Како прв автор</h2>
@@ -65,7 +65,7 @@
 
 			<!-- Copyright -->	
 			<div id="copyright">
-				<ul><li>Позадина: Маглините Триделна и Лагуна; заслуга: NSF–DOE Vera C. Rubin Observatory </li><li>Дизајн: <a href="https://html5up.net">HTML5 UP</a></li></ul>
+				<ul><li>Позадина: Маглините Триделна и Лагуна; заслуга: NSF–DOE Vera C. Rubin Observatory </li><li>Дизајн: <a target="_blank" rel="noopener" href="https://html5up.net">HTML5 UP</a></li></ul>
 			</div>
 
 			</div>
@@ -109,7 +109,7 @@
 						var url = 'https://scixplorer.org/abs/' + encodeURIComponent(p.bibcode) + '/abstract';
 						var meta = [p.pub, p.volume, p.page, p.year].filter(Boolean).map(esc).join(', ');
 						if (p.citations) meta += ' &middot; ' + p.citations + (p.citations === 1 ? ' цитат' : ' цитати');
-						if (p.doi) meta += ' &middot; <a href="https://doi.org/' + esc(p.doi) + '">DOI</a>';
+						if (p.doi) meta += ' &middot; <a target="_blank" rel="noopener" href="https://doi.org/' + esc(p.doi) + '">DOI</a>';
 						return '<li>' +
 							'<a class="paper-title" href="' + url + '">' + esc(p.title) + '</a>' +
 							'<span class="paper-authors">' + authorList(p.authors || []) + '</span>' +
